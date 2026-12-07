@@ -36,21 +36,46 @@ load_dotenv(Path(__file__).with_name(".env"))
 PAIR_FILES = ("pair1.json", "pair2.json", "pair3.json")
 MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b")
 CONFLICT_TYPES = (
-    "measurement_and_data_source_disagreement",
-    "scope_mismatch_and_conflicting_trial_evidence",
-    "observational_vs_randomized_trial",
+    "Contradictory results",
+    "Methodological disagreement",
+    "Replication failure",
+    "Definition / scope mismatch",
+    "Effect-size disagreement",
+    "Outdated information",
+)
+CONFLICT_TYPE_DESCRIPTIONS = {
+    "Contradictory results": "The studies report opposing findings for the same question.",
+    "Methodological disagreement": (
+        "Differences in methods, data, or experimental setups lead to different conclusions."
+    ),
+    "Replication failure": (
+        "A later study cannot reproduce a result reported by an earlier study."
+    ),
+    "Definition / scope mismatch": (
+        "The apparent conflict may come from different definitions, populations, or conditions."
+    ),
+    "Effect-size disagreement": (
+        "Both studies find an effect in the same direction but estimate very different magnitudes."
+    ),
+    "Outdated information": (
+        "A claim from an earlier paper is challenged by more recent evidence."
+    ),
+}
+CONFLICT_TYPE_GUIDANCE = "\n".join(
+    f"- {name}: {description}"
+    for name, description in CONFLICT_TYPE_DESCRIPTIONS.items()
 )
 RESPONSE_FIELDS = {"conflicting_claim", "conflict_type", "explanation"}
 
 STRATEGIES = {
     "direct": (
         "Compare Paper A and Paper B. Identify the main claim on which they "
-        "disagree. Explain the disagreement in 2–4 sentences."
+        "disagree. Explain it concisely in exactly 2 sentences."
     ),
     "structured": (
         "Compare the papers' study designs, populations, and reported findings. "
         "Then identify their main disagreement, distinguishing differences in "
-        "study scope or method from a direct contradiction. Explain in 2–4 sentences."
+        "study scope or method from a direct contradiction. Explain concisely in exactly 2 sentences."
     ),
 }
 
@@ -60,9 +85,29 @@ Return a JSON object with exactly these string fields:
 - conflict_type
 - explanation
 
-The explanation must be 2–4 sentences. The conflict_type must be exactly one of:
-{", ".join(CONFLICT_TYPES)}
+Keep conflicting_claim to one concise sentence and explanation to exactly two
+concise sentences. Choose one conflict_type that best describes the main
+disagreement:
+{CONFLICT_TYPE_GUIDANCE}
 Return JSON only, with no Markdown fences or extra keys."""
+
+RESPONSE_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "paper_conflict_analysis",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {
+                "conflicting_claim": {"type": "string"},
+                "conflict_type": {"type": "string", "enum": list(CONFLICT_TYPES)},
+                "explanation": {"type": "string"},
+            },
+            "required": ["conflicting_claim", "conflict_type", "explanation"],
+            "additionalProperties": False,
+        },
+    },
+}
 
 
 def load_pair(path: Path) -> tuple[dict, dict]:
@@ -95,8 +140,9 @@ def request_result(client: Groq, strategy: str, instruction: str, paper_a: dict,
             {"role": "user", "content": user_content},
         ],
         temperature=0.2,
-        max_tokens=500,
-        response_format={"type": "json_object"},
+        reasoning_effort="low",
+        max_completion_tokens=1024,
+        response_format=RESPONSE_FORMAT,
     )
 
     content = response.choices[0].message.content

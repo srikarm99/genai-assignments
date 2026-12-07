@@ -1,27 +1,26 @@
 # Evaluation of LLM Conflict Identification
 
-The six outputs in `llm_results.json` were compared with the gold labels in
-`gold labels/`. Conflict-type accuracy and claim accuracy are assessed
-separately. Explanation quality is a manual score from 1 (wrong) to 5 (as good
-as the reference explanation).
+The six saved outputs were compared with the gold labels in `gold labels/`.
+Conflict-type accuracy and conflicting-claim accuracy are assessed separately.
+Explanation quality is scored manually from 1 (wrong) to 5 (as good as the
+reference explanation).
 
 | Pair | Prompt strategy | Conflict type | Conflicting claim | Explanation quality | Notes |
 |---|---|---|---|---:|---|
-| Minimum wage | Direct | Correct | Accurate | 4/5 | Captures the positive survey result versus the negative payroll estimate and identifies the data-source issue. |
-| Minimum wage | Structured | Correct | Partly accurate | 3/5 | Gets the opposing directions, but attributes the 17.6% estimate to Paper A rather than Paper B’s reanalysis of comparable survey data. “Measurement error” is asserted without support, and the explanation omits that reanalysis. |
-| Mammography | Direct | Correct | Accurate | 4/5 | Identifies the mortality-benefit disagreement and relevant population and study differences. The proposed reasons for the divergence are plausible but not demonstrated by the abstracts. |
-| Mammography | Structured | Correct | Accurate | 4/5 | Captures the opposite mortality conclusions and differing trial populations. “Higher overdiagnosis” compares estimates from different studies and methods, and the explanation could better note the Canadian control group’s physical-exam/usual-care comparator. |
-| Hormone therapy | Direct | Correct | Partly accurate | 4/5 | The explanation contrasts the observational association with the WHI trial result, but the claim field states only the observational finding and does not explicitly give the opposing claim. |
-| Hormone therapy | Structured | Correct | Mostly accurate | 3/5 | Identifies the design contrast, but broadens the specific coronary heart disease finding to cardiovascular disease generally and says “same therapy” without qualifying the specific WHI regimen. It also presents healthy-user bias as a likely explanation without evidence in the abstracts. |
+| Minimum wage | Direct | Incorrect | Accurate | 4/5 | Identifies the opposing employment estimates and distinguishes the survey from payroll data. The gold label classifies the disagreement as methodological because the data sources and samples differ. |
+| Minimum wage | Structured | Correct | Accurate | 4/5 | Captures the opposing estimates and the survey-versus-payroll distinction. It could better preserve the nuance that the papers disagree on the estimated effect, but are not a clean replication using identical observations. |
+| Mammography | Direct | Incorrect | Accurate | 3/5 | Identifies the mortality-benefit disagreement, but labels it a direct contradiction and omits the different trial settings, populations, and comparators that motivate the gold scope-mismatch label. |
+| Mammography | Structured | Incorrect | Accurate | 3/5 | States the opposing mortality findings accurately, but treats them as a direct contradiction rather than explaining the differences in age range and trial context. |
+| Hormone therapy | Direct | Incorrect | Partly accurate | 3/5 | Correctly contrasts the protective observational estimate with the adverse trial estimate, but the claim field gives only the observational claim. The explanation also does not clearly distinguish observational association from randomized evidence. |
+| Hormone therapy | Structured | Incorrect | Accurate | 3/5 | Includes both directions of the finding, but categorizes the conflict as contradictory results rather than the gold label's methodological disagreement between observational and randomized studies. |
 
 ## Summary
 
-All six responses assigned the gold-label conflict type correctly. The direct
-strategy had a mean explanation score of **4.0/5**, compared with **3.3/5** for
-the structured strategy. Direct prompting performed slightly better on these
-three pairs, mainly because the structured answers sometimes introduced
-unsupported explanations or broadened the scope of the papers' claims. Both
-strategies identified the central disagreement in most cases; the main claim
-issues were the minimum-wage estimate attribution and the incomplete claim
-field for the direct hormone-therapy response. These small-sample scores are
-descriptive, not evidence that one prompting strategy is generally superior.
+The model matched the gold conflict type in **1 of 6** outputs and identified
+the central point of disagreement accurately in **5 of 6** outputs (with one
+partly accurate claim). Mean explanation quality was **3.3/5** for both direct
+and structured prompting. Structured prompting made the direct-versus-
+methodological distinction correctly for the minimum-wage pair, but did not
+reliably apply that distinction to the mammography or hormone-therapy pairs.
+Overall, the main weakness was selecting the best conflict category, not
+recognizing the papers' opposing findings.

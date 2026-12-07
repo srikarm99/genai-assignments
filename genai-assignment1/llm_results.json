@@ -4,9 +4,9 @@
     "strategy": "direct",
     "model": "openai/gpt-oss-20b",
     "result": {
-      "conflicting_claim": "Paper A claims that the New Jersey minimum wage increase led to a 13% rise in fast‑food employment relative to Pennsylvania, while Paper B claims it caused a 4.6% decline in employment relative to Pennsylvania.",
-      "conflict_type": "measurement_and_data_source_disagreement",
-      "explanation": "The two studies disagree on the direction of the employment effect because they use different data sources: Paper A relies on telephone surveys of restaurant owners, whereas Paper B uses actual payroll records. The survey data show larger employment variation and a positive effect, whereas the payroll data reveal a smaller, statistically significant negative effect. This discrepancy highlights how measurement choice can lead to divergent conclusions about policy impacts."
+      "conflicting_claim": "Paper A reports that the New Jersey minimum wage increase raised fast‑food employment, while Paper B finds it reduced employment.",
+      "conflict_type": "Contradictory results",
+      "explanation": "Paper A’s survey data show a 13 % employment rise relative to Pennsylvania, contradicting the 4.6 % employment decline found by Paper B using payroll records. The two studies therefore present opposing conclusions about the wage‑employment relationship."
     }
   },
   {
@@ -14,9 +14,9 @@
     "strategy": "structured",
     "model": "openai/gpt-oss-20b",
     "result": {
-      "conflicting_claim": "Card & Krueger (1994) report a 17.6% employment increase in New Jersey fast‑food restaurants relative to Pennsylvania, while the re‑evaluation using payroll records finds a 4.6% employment decrease.",
-      "conflict_type": "measurement_and_data_source_disagreement",
-      "explanation": "Paper A relied on telephone surveys of 410 restaurants and observed a sizable employment rise after the minimum wage hike. Paper B used actual payroll data from 230 restaurants and found the opposite effect, a statistically significant employment decline. The discrepancy stems from differences in data collection methods and measurement error, leading to divergent estimates of the wage‑employment relationship."
+      "conflicting_claim": "Paper A reports a 13% employment increase in New Jersey fast‑food restaurants after the minimum wage hike, while Paper B finds a 4.6% employment decrease using payroll data.",
+      "conflict_type": "Methodological disagreement",
+      "explanation": "The two studies differ in data sources—telephone surveys versus payroll records—leading to divergent estimates. Consequently, the disagreement stems from methodological differences rather than a direct contradiction of the same findings."
     }
   },
   {
@@ -24,9 +24,9 @@
     "strategy": "direct",
     "model": "openai/gpt-oss-20b",
     "result": {
-      "conflicting_claim": "Paper A asserts that mammographic screening significantly reduces breast cancer mortality and that the number of lives saved outweighs overdiagnosis, whereas Paper B concludes that annual mammography does not reduce mortality beyond physical examination and reports a high rate of overdiagnosis.",
-      "conflict_type": "scope_mismatch_and_conflicting_trial_evidence",
-      "explanation": "Paper A’s analysis of the Swedish Two-County randomized trial and the UK screening programme focuses on women aged 50–69 over a 20‑year period and finds a mortality benefit of about 8–9 deaths prevented per 1,000 women. Paper B, a Canadian randomized trial of women aged 40–59 over 25 years, reports no significant mortality reduction (hazard ratio ~1.0) and a 22% overdiagnosis rate. The differing age ranges, screening intervals, and follow‑up durations likely contribute to the divergent conclusions about the effectiveness of mammography."
+      "conflicting_claim": "Paper A reports a significant mortality reduction and a favorable benefit-to-harm ratio from mammographic screening, whereas Paper B finds no mortality benefit and a much higher overdiagnosis rate.",
+      "conflict_type": "Contradictory results",
+      "explanation": "Paper A concludes that screening saves more lives than it overdiagnoses, with a 2:1 benefit-to-harm ratio. Paper B reports no mortality reduction and an overdiagnosis rate of one in 424, contradicting Paper A’s findings."
     }
   },
   {
@@ -34,9 +34,9 @@
     "strategy": "structured",
     "model": "openai/gpt-oss-20b",
     "result": {
-      "conflicting_claim": "Mammographic screening reduces breast cancer mortality versus mammographic screening does not reduce mortality",
-      "conflict_type": "scope_mismatch_and_conflicting_trial_evidence",
-      "explanation": "Paper A, using a Swedish randomized trial of women 50–69, reports a significant mortality reduction and a favorable benefit‑to‑harm ratio. Paper B, a Canadian randomized trial of women 40–59, finds no mortality benefit and a higher overdiagnosis rate. The disagreement stems from differing age ranges, screening intervals, and treatment contexts, leading to conflicting trial evidence on mortality outcomes."
+      "conflicting_claim": "Paper A reports a significant mortality reduction with mammographic screening, whereas Paper B finds no mortality benefit over control.",
+      "conflict_type": "Contradictory results",
+      "explanation": "Paper A estimates 8.8 deaths prevented per 1000 women, while Paper B reports a hazard ratio near unity and no survival advantage. The disagreement is a direct contradiction in outcomes, not merely methodological differences."
     }
   },
   {
@@ -45,8 +45,8 @@
     "model": "openai/gpt-oss-20b",
     "result": {
       "conflicting_claim": "Combined estrogen and progestin therapy reduces the risk of coronary heart disease in postmenopausal women.",
-      "conflict_type": "observational_vs_randomized_trial",
-      "explanation": "Paper A, an observational cohort study, reported a markedly lower risk of major coronary heart disease among users of combined estrogen and progestin (RR≈0.39). In contrast, the Women’s Health Initiative randomized controlled trial found an increased risk of CHD with the same therapy (HR≈1.29). The opposing findings likely stem from differences in study design, population selection, and control of confounding factors, highlighting the tension between observational and randomized evidence on hormone therapy’s cardiovascular effects."
+      "conflict_type": "Contradictory results",
+      "explanation": "Paper A reports a relative risk of 0.39 for CHD with combined therapy, indicating a protective effect. Paper B reports a hazard ratio of 1.29 for CHD, indicating an increased risk, directly opposing Paper A’s finding."
     }
   },
   {
@@ -54,9 +54,9 @@
     "strategy": "structured",
     "model": "openai/gpt-oss-20b",
     "result": {
-      "conflicting_claim": "Estrogen plus progestin reduces cardiovascular disease risk in observational studies but increases risk in randomized trials",
-      "conflict_type": "observational_vs_randomized_trial",
-      "explanation": "Paper A, a large prospective cohort, reported a markedly lower risk of coronary heart disease among women using combined estrogen and progestin, whereas Paper B, the Women’s Health Initiative randomized controlled trial, found a higher incidence of CHD and other adverse events with the same therapy. The discrepancy likely reflects differences in study design: observational data are subject to confounding and healthy-user bias, while the RCT provides a more rigorous assessment of causality. Thus, the main disagreement is a direct contradiction between observational and randomized evidence regarding cardiovascular risk. The conflict underscores the importance of trial data in evaluating hormone therapy safety."
+      "conflicting_claim": "Combined estrogen and progestin therapy reduces coronary heart disease risk in observational studies but increases it in randomized trials.",
+      "conflict_type": "Contradictory results",
+      "explanation": "The Nurses’ Health Study found a 61% relative risk reduction for CHD with combined hormones, whereas the Women’s Health Initiative randomized trial reported a 29% increase in CHD risk. This direct opposition in findings for the same intervention and outcome constitutes a contradictory result."
     }
   }
 ]
